@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>订单核查工具</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>订单核查工具</h1>
+      <p>导入快照，核对正式和陪跑执行及订单金额。</p>
+    </header>
+    <section class="panel controls" aria-label="快照操作">
+      <div class="control-row">
+        <div>
+          <label for="snapshot">选择核查快照</label>
+          <input id="snapshot" type="file" accept=".json,.html,.htm">
+        </div>
+        <button type="button" id="demo">加载模拟订单</button>
+      </div>
+      <p id="status" role="status">支持 JSON 和含有原始 JSON 区块的核查 HTML。</p>
+    </section>
+    <section id="results" class="panel" aria-label="核查结果" hidden>
+      <div class="control-row">
+        <div>
+          <label for="run">正式执行</label>
+          <select id="run"></select>
+        </div>
+        <button type="button" id="export">导出 HTML 报告</button>
+      </div>
+      <div id="report"></div>
+    </section>
+  </main>
+</body>
+</html>

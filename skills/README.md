@@ -9,7 +9,7 @@
 | [risk-case-tracker](risk-case-tracker/SKILL.md) | 将订单证据对应到用例，推荐后续执行顺序 |
 | [feishu-test-report](feishu-test-report/SKILL.md) | 根据实际执行记录生成 Word 测试报告 |
 
-可按流程组合使用。风控核查需要提供脱敏快照或项目已有的授权只读入口。报告可使用项目提供的 Word 模板，也可按随附的八章格式生成。
+可按流程组合使用。风控核查需要提供脱敏快照或项目已有的授权只读入口，可使用[离线订单核查工具](../risk-check/README.md)查看快照。报告可使用项目提供的 Word 模板，也可按随附的八章格式生成。
 
 下载后，把需要的 Skill 文件夹完整复制到 Codex 用户技能目录。需要用例生成后的自动二次评审时，同时安装 feishu-prd-testcases 和 qa-testcase-review。
 

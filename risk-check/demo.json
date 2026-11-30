@@ -1,0 +1,55 @@
+{
+  "order_id": "DEMO-1001",
+  "selected": {"formal_run_id": "demo-machine"},
+  "runs": [
+    {
+      "formal_run_id": "demo-business",
+      "formal_package": "demo-business-check",
+      "formal_version": "demo-v1",
+      "formal_status": "completed",
+      "formal_decision": "通过",
+      "steps": [
+        {"name": "基本信息校验", "outcome": "通过"},
+        {"name": "业务风控", "outcome": "通过"}
+      ]
+    },
+    {
+      "formal_run_id": "demo-machine",
+      "formal_result_id": "demo-result",
+      "formal_trace_id": "demo-trace",
+      "formal_package": "demo-machine-review",
+      "formal_version": "demo-v1",
+      "formal_status": "completed",
+      "formal_decision": "通过",
+      "formal_period": "0.5",
+      "formal_level": "A",
+      "formal_deposit": null,
+      "formal_deposit_present": true,
+      "steps": [
+        {"name": "客群分流", "outcome": "命中老户分支"},
+        {"name": "预收系数", "outcome": "输出 0.5"},
+        {"name": "终止节点", "outcome": "通过"}
+      ]
+    }
+  ],
+  "shadows": [
+    {
+      "formal_run_id": "demo-machine",
+      "main_run_id": "demo-machine",
+      "main_result_id": "demo-result",
+      "main_trace_id": "demo-trace",
+      "shadow_run_id": "demo-shadow",
+      "shadow_package": "demo-machine-review",
+      "shadow_version": "demo-v2",
+      "shadow_status": "completed",
+      "shadow_decision": "通过",
+      "shadow_period": 0.5,
+      "shadow_level": "B"
+    }
+  ],
+  "business_summary": {
+    "due_cents": 45000,
+    "successful_payment_total_cents": 45500,
+    "balance_cents": 45000
+  }
+}
