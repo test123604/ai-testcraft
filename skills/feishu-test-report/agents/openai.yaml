@@ -1,0 +1,4 @@
+interface:
+  display_name: "飞书标准测试报告"
+  short_description: "读取飞书用例与实际测试结果，按固定格式输出统计、缺陷、风险及测试结论"
+  default_prompt: "使用 $feishu-test-report，先询问报告所需的不明确信息，收到我的回答后，按固定模板生成Word测试报告；风险没有则写无。"

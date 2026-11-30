@@ -1,0 +1,4 @@
+interface:
+  display_name: "飞书需求测试"
+  short_description: "先评审需求测试点，确认后输出适合飞书导入的 XMind 测试用例"
+  default_prompt: "使用 $feishu-prd-testcases 分析这个需求，先梳理测试点，等我确认后再输出飞书导入格式的 XMind 测试用例。"

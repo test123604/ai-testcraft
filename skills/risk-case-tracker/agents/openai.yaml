@@ -1,0 +1,4 @@
+interface:
+  display_name: "风控用例验收跟踪"
+  short_description: "根据订单核查证据匹配风控用例，推荐下一条并汇总报告依据"
+  default_prompt: "用 $risk-case-tracker 核对本轮订单结果，判断通过的用例并推荐下一条。"

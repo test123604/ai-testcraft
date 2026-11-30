@@ -1,4 +1,19 @@
-# 测试知识库协作 Skill
+# 测试流程 Skills
+
+| Skill | 用途 |
+|---|---|
+| [qa-knowledge-base](qa-knowledge-base/SKILL.md) | 建立和维护测试知识库，复用已有用例 |
+| [feishu-prd-testcases](feishu-prd-testcases/SKILL.md) | 梳理测试点，生成飞书可导入的 XMind |
+| [qa-testcase-review](qa-testcase-review/SKILL.md) | 在生成完整用例后自动进行二次评审 |
+| [risk-order-compare](risk-order-compare/SKILL.md) | 用已授权的核查结果对比正式和陪跑执行 |
+| [risk-case-tracker](risk-case-tracker/SKILL.md) | 将订单证据对应到用例，推荐后续执行顺序 |
+| [feishu-test-report](feishu-test-report/SKILL.md) | 根据实际执行记录生成 Word 测试报告 |
+
+可按流程组合使用。风控核查需要提供脱敏快照或项目已有的授权只读入口。报告可使用项目提供的 Word 模板，也可按随附的八章格式生成。
+
+下载后，把需要的 Skill 文件夹完整复制到 Codex 用户技能目录。需要用例生成后的自动二次评审时，同时安装 feishu-prd-testcases 和 qa-testcase-review。
+
+## 测试知识库协作
 
 让测试团队基于已有资料建立知识库、复用与补充用例，并让新人按指南完成首个真实任务。适合团队在不同项目共同使用，不绑定业务系统、文档平台或用例格式。
 
@@ -76,6 +91,6 @@ Skill 位于 `skills/qa-knowledge-base/`，入口为 [SKILL.md](qa-knowledge-bas
 
 ## 验证与边界
 
-本次发布通过 Skill 标准格式检查，并校验本地引用、Markdown 代码块与界面元数据；已在本地安装。尚未在真实团队项目中验证用例覆盖效果或量化提效。安装后可先用虚构资料试运行：指定一个新目录，提供一份包含已确认规则和待确认问题的样例材料，检查分类结果及确认状态是否正确，再接入真实资料。
+本次发布通过 Skill 标准格式检查，并校验本地引用、Markdown 代码块与界面元数据；实际覆盖与提效按项目执行记录核对。安装后可先用虚构资料试运行：指定一个新目录，提供一份包含已确认规则和待确认问题的样例材料，检查分类结果及确认状态是否正确，再接入真实资料。
 
 不依赖此仓库的 RAG 或自动化测试运行环境。文档读取、在线平台访问及定时调度由宿主工具提供，无法访问的资料需要如实报告。维护此 Skill 时修改 qa-knowledge-base/SKILL.md 及相关引用，不在仓库中加入内部项目知识库。

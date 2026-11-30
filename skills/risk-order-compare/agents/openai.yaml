@@ -1,0 +1,4 @@
+interface:
+  display_name: "风控订单正式与陪跑核查"
+  short_description: "分析核查导出与执行日志，对比正式和陪跑的版本、客群路径与输出"
+  default_prompt: "使用 $risk-order-compare 分析这份风控订单核查快照，说明关键分流、变量来源和结果差异。"

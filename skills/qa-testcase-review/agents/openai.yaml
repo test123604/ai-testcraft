@@ -1,0 +1,4 @@
+interface:
+  display_name: "测试用例二次评审"
+  short_description: "独立检查测试用例的需求覆盖和可执行性，确认后再修订"
+  default_prompt: "用 $qa-testcase-review 按高级测试工程师的标准复核这份用例，有问题先列修改点。"
