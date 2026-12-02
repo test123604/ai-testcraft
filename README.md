@@ -11,7 +11,7 @@ AI 测试与工程实验室：整理大模型评测、RAG 示例和自动化测�
 | 硬件测试脚本 | SSH 调度、FIO／iperf、日志收集与报告生成 | [auto_hardware_test](auto_hardware_test/README.md) |
 | 学习资料 | Agent 测试与 JMeter 相关笔记和配置 | [文档](文档/) |
 | 测试流程 Skills | 测试知识库、XMind 用例生成及评审、订单核查、用例验收和报告 | [安装与使用](skills/README.md) |
-| 订单核查工具 | 离线导入快照，核对正式与陪跑执行、订单级金额及导出报告 | [启动与演示](risk-check/README.md) |
+| 测试工作台（公开演示） | 离线核查订单快照，配置业务回归计划，记录结果并导出报告 | [启动与演示](risk-check/README.md) |
 
 这是多个历史实验模块的集合，各模块单独配置和运行。
 

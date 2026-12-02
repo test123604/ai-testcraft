@@ -23,6 +23,9 @@ async function show(read, label, selected = "") {
     if (request !== generation) return;
     activeText = text;
     activeLabel = label;
+    try {
+      sessionStorage.setItem("ai-testcraft.demo.snapshot", JSON.stringify({text, label, selected: data.selected}));
+    } catch { /* The current snapshot still works without browser storage. */ }
     const choices = data.selected ? [] : [new Option("选择正式执行", "")];
     for (const id of data.runs) choices.push(new Option(id, id));
     runs.replaceChildren(...choices);
@@ -73,3 +76,16 @@ byId("export").addEventListener("click", () => {
   link.click();
   setTimeout(() => URL.revokeObjectURL(url), 30000);
 });
+
+byId("clear").addEventListener("click", () => {
+  generation++;
+  activeText = activeLabel = "";
+  results.hidden = true;
+  report.replaceChildren();
+  try { sessionStorage.removeItem("ai-testcraft.demo.snapshot"); } catch {}
+  status.textContent = "已清空快照。";
+});
+try {
+  const cached = JSON.parse(sessionStorage.getItem("ai-testcraft.demo.snapshot"));
+  if (cached && typeof cached.text === "string") void show(() => cached.text, cached.label, cached.selected);
+} catch { /* A disabled or empty session store is optional. */ }

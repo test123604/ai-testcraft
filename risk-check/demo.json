@@ -4,6 +4,7 @@
   "runs": [
     {
       "formal_run_id": "demo-business",
+      "formal_started_at": "2026-01-15T09:00:00+08:00",
       "formal_package": "demo-business-check",
       "formal_version": "demo-v1",
       "formal_status": "completed",
@@ -15,6 +16,7 @@
     },
     {
       "formal_run_id": "demo-machine",
+      "formal_started_at": "2026-01-15T09:01:00+08:00",
       "formal_result_id": "demo-result",
       "formal_trace_id": "demo-trace",
       "formal_package": "demo-machine-review",

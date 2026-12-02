@@ -1,0 +1,320 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>方舟 · 测试工作台</title>
+  <link rel="stylesheet" href="/assets/ark.css">
+  <script src="/assets/ark.js" defer></script>
+</head>
+<body class="workbench-page ark-page">
+  <header class="workbench-header">
+    <a class="brand" href="/"><span class="mark" aria-hidden="true">测</span><strong>测试工作台</strong></a>
+    <nav class="environment-nav" aria-label="工作台模块">
+      <a href="/">订单核查<span>离线快照</span></a>
+      <a href="/ark" aria-current="page">方舟<span>业务流程与回归</span></a>
+    </nav>
+    <span class="tag teal">方舟</span>
+  </header>
+  <main class="workbench-main">
+    <div class="page-heading">
+      <div>
+        <div class="eyebrow">ARK WORKSPACE</div>
+        <div class="tool-title-row"><h1 id="ark-title">自动化场景</h1></div>
+        <p class="subtitle" id="ark-subtitle">查看回归场景，选择起点并准备计划。</p>
+      </div>
+      <span class="page-scope">公开演示 · 人工执行</span>
+    </div>
+
+    <div class="workbench">
+      <aside class="app-sidebar">
+        <nav class="tool-nav" aria-label="方舟页面">
+          <span class="nav-label">方舟回归</span>
+          <a href="#scenarios" data-view="scenarios" data-summary="查看回归场景，选择起点并准备计划。" aria-current="page"><strong>自动化场景</strong><small>场景选择与计划配置</small></a>
+          <a href="#plans" data-view="plans" data-summary="查看已选场景、验收点和观察点进度。"><strong>回归计划</strong><small>串联场景与验收</small></a>
+          <a href="#history" data-view="history" data-summary="按观察点记录结果和证据，预览或下载测试报告。"><strong>运行记录</strong><small>结果与报告</small></a>
+          <span class="nav-label">测试资料</span>
+          <a href="#web-systems" data-view="web-systems" data-summary="保存各测试系统的页面地址和登录账号，供后续回归复用。"><strong>Web 系统配置</strong><small>页面地址与登录账号</small></a>
+          <a href="#pool" data-view="pool" data-summary="登记订单和已核实的阶段，供后续场景复用。"><strong>测试单池</strong><small>登记与复用订单</small></a>
+          <a href="#map" data-view="map" data-summary="按关键词查找业务流程、办理动作和完成条件。"><strong>业务地图</strong><small>业务流程与节点</small></a>
+        </nav>
+        <details class="page-guide">
+          <summary>操作说明</summary>
+          <ul>
+            <li><strong>从头测</strong>，选「商品经营准备」，在「准备回归计划」里把回归终点选为「普通归还与完结」。已有可售商品时，可从首租下单开始。</li>
+            <li><strong>接着测</strong>，先登记订单和已核实的阶段，再到对应场景选「用已有订单开始」。</li>
+            <li><strong>执行与出报告</strong>，保存后点「执行计划」，逐项记录结果和证据。中途离开可点「继续执行」，录完后可生成报告。</li>
+          </ul>
+          <p>订单推进后可按新阶段登记。记录保存在当前浏览器。</p>
+        </details>
+      </aside>
+      <div class="workspace-content">
+        <p id="pool-feedback" class="pool-feedback" role="status" hidden></p>
+
+        <section id="scenarios" class="scene-layout" aria-label="自动化场景">
+          <div class="panel catalog">
+            <div class="panel-heading">
+              <div class="help-title">
+                <h2>场景列表</h2>
+                <button class="help-button" type="button" aria-label="自动化场景说明" aria-expanded="false" aria-controls="scenarios-help">?</button>
+              </div>
+              <span id="scenario-count" class="muted"></span>
+            </div>
+            <p class="help-copy" id="scenarios-help" hidden>每个业务环节单独维护，可在多份计划中复用。例如归还验机规则调整时，只需更新归还场景。按优先级筛选后，可查看前置条件、步骤和验收标准。</p>
+            <div class="filters" id="scenario-filters" aria-label="筛选场景">
+              <button type="button" data-priority="all" aria-pressed="true">全部</button>
+              <button type="button" data-priority="P0" aria-pressed="false">P0 核心</button>
+              <button type="button" data-priority="P1" aria-pressed="false">P1 扩展</button>
+              <button type="button" data-priority="P2" aria-pressed="false">P2 专项</button>
+            </div>
+            <div id="scenario-list" class="scene-list"></div>
+          </div>
+
+          <div class="panel detail-panel" id="scenario-detail" aria-label="所选场景详情"></div>
+        </section>
+
+        <section id="map" class="panel map-panel" aria-labelledby="map-title" hidden>
+          <div class="panel-heading map-heading">
+            <div>
+              <div class="help-title">
+                <h2 id="map-title">方舟业务地图</h2>
+                <button class="help-button" type="button" aria-label="业务地图说明" aria-expanded="false" aria-controls="map-help">?</button>
+              </div>
+              <p class="muted" id="map-count" role="status"></p>
+            </div>
+            <label class="search-label" for="map-search">搜索业务或节点
+              <input type="search" id="map-search" placeholder="例如：首期、归还" autocomplete="off">
+            </label>
+          </div>
+          <p class="help-copy" id="map-help" hidden>按业务分类浏览，也可以搜「保证金」「首期」等关键词。展开节点可查看办理动作和完成条件。</p>
+          <div class="map-layout">
+            <nav class="map-nav" id="map-nav" aria-label="业务分类"></nav>
+            <div class="map-details" id="map-details" aria-live="polite"></div>
+          </div>
+        </section>
+
+        <section id="web-systems" class="pool-layout" aria-label="Web 系统配置" hidden>
+          <div class="panel pool-panel">
+            <div class="panel-heading">
+              <div class="help-title"><h2>已配置系统</h2>
+                <button type="button" class="help-button" aria-label="Web 系统配置说明" aria-expanded="false" aria-controls="systems-help">?</button>
+              </div>
+              <span class="muted" id="systems-count"></span>
+            </div>
+            <p class="help-copy" id="systems-help" hidden>请使用虚构的页面地址和演示账号。配置在 Windows 上按当前用户加密保存，之后打开此页自动读取。自动登录将在场景执行接入后使用。</p>
+            <div id="systems-list" class="pool-list"></div>
+          </div>
+          <form id="system-form" class="panel pool-panel" autocomplete="off">
+            <div class="help-title"><h2 id="system-form-title">添加系统</h2>
+              <button type="button" class="help-button" aria-label="填写系统配置说明" aria-expanded="false" aria-controls="system-form-help">?</button>
+            </div>
+            <p id="system-form-help" class="help-copy" hidden>填写测试环境的登录页地址及账号。编辑时只需填写要更换的密码。</p>
+            <label class="form-field">系统名称<input id="system-name" required maxlength="80" placeholder="例如：方舟商户后台"></label>
+            <label class="form-field">页面地址<input id="system-url" required type="url" maxlength="2048" placeholder="https://merchant.example.test/login"></label>
+            <label class="form-field">登录账号<input id="system-account" required maxlength="200" placeholder="例如：qa_merchant"></label>
+            <label class="form-field">登录密码<input id="system-password" required maxlength="4096" type="password" autocomplete="new-password" placeholder="输入测试账号密码"></label>
+            <div class="run-actions">
+              <button type="submit" id="system-save" class="button-primary">保存配置</button>
+              <button type="button" id="system-cancel" class="button-outline" hidden>取消编辑</button>
+            </div>
+            <p id="system-message" class="muted" role="status"></p>
+          </form>
+        </section>
+        <section id="pool" class="pool-layout" aria-label="测试单池" hidden>
+          <div class="panel pool-panel">
+            <div class="panel-heading">
+              <div class="help-title">
+                <h2>测试单池</h2>
+                <button class="help-button" type="button" aria-label="测试单池说明" aria-expanded="false" aria-controls="pool-help">?</button>
+              </div>
+              <span id="pool-count" class="muted"></span>
+            </div>
+            <p class="help-copy" id="pool-help" hidden>集中管理可复用的方舟测试单。创建计划时只显示阶段匹配、可接续的订单，已占用的订单会保留给原计划。</p>
+            <div id="pool-list" class="pool-list"></div>
+          </div>
+          <form class="panel pool-panel" id="pool-form">
+            <div class="help-title">
+              <h2 id="pool-form-title">登记测试单</h2>
+              <button class="help-button" type="button" aria-label="登记测试单说明" aria-expanded="false" aria-controls="pool-form-help">?</button>
+            </div>
+            <p class="help-copy" id="pool-form-help" hidden>先在方舟测试环境核实订单当前阶段，再填单号和阶段。备注可写首期是否已付、发货方式等信息。</p>
+            <label class="form-field" for="pool-order">测试订单号
+              <input id="pool-order" name="order" required maxlength="64" pattern="[A-Za-z0-9_\x2D]{1,64}" autocomplete="off" placeholder="输入方舟测试订单号">
+            </label>
+            <label class="form-field" for="pool-stage">已核实的阶段
+              <select id="pool-stage" name="stage" required></select>
+            </label>
+            <label class="form-field" for="pool-note">备注（可选）
+              <textarea id="pool-note" name="note" maxlength="120" rows="2" placeholder="例如：首期已付、普通首租。请勿填写个人信息。"></textarea>
+            </label>
+            <div class="run-actions">
+              <button class="button-primary" type="submit" id="pool-save">登记入池</button>
+              <button class="button-outline" type="button" id="pool-cancel" hidden>取消编辑</button>
+            </div>
+          </form>
+        </section>
+
+        <section id="plans" class="panel pool-panel" aria-labelledby="plans-title" hidden>
+          <div class="panel-heading plan-list-heading">
+            <div class="help-title">
+              <h2 id="plans-title">回归计划</h2>
+              <button class="help-button" type="button" aria-label="回归计划说明" aria-expanded="false" aria-controls="plans-help">?</button>
+            </div>
+            <div class="run-actions plan-list-actions">
+              <a class="button-outline" href="#scenarios">新建计划</a>
+              <button class="button-outline" type="button" id="open-plan-import" aria-haspopup="dialog">导入计划</button>
+            </div>
+          </div>
+          <p class="help-copy" id="plans-help" hidden>计划保存场景顺序和本轮预期。点击「执行计划」可人工记录观察结果。自动执行接入后，每次开始新一轮将读取各场景最新发布的逻辑。取消计划会保留结果，删除计划会一并移除结果和证据。</p>
+          <div id="plan-list" class="pool-list"></div>
+        </section>
+
+
+        <section id="history" class="panel history" aria-labelledby="history-title" hidden>
+          <div class="help-title">
+            <h2 id="history-title">运行记录</h2>
+            <button class="help-button" type="button" aria-label="运行记录说明" aria-expanded="false" aria-controls="history-help">?</button>
+          </div>
+          <p class="help-copy" id="history-help" hidden>选择一轮回归，逐条记录实际结果和证据，再生成报告。当前结果由人工录入，方舟接口接入后可回填自动核验结果。</p>
+          <div class="history-empty" id="history-empty">
+            <span class="history-icon" aria-hidden="true"></span>
+            <h3>还没有运行记录</h3>
+            <a class="button-outline" href="#scenarios">查看自动化场景</a>
+          </div>
+          <div class="history-layout" id="history-layout" hidden>
+            <label class="form-field" for="history-plan">选择回归计划
+              <select id="history-plan"></select>
+            </label>
+            <div id="history-detail"></div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <dialog id="plan-dialog" class="plan-dialog" aria-labelledby="plan-dialog-title">
+    <form id="plan-form" class="plan-form">
+      <header class="panel-heading">
+        <h2 id="plan-dialog-title">准备回归计划</h2>
+        <button class="icon-button" id="close-plan" type="button" aria-label="关闭">×</button>
+      </header>
+      <div id="plan-body" class="plan-body">
+        <p id="plan-scene-name" class="plan-scene-name"></p>
+        <label class="form-field" for="plan-name">计划名称（选填）
+          <input id="plan-name" maxlength="100" placeholder="例如：首租优惠券核销回归">
+        </label>
+        <div id="plan-order-section">
+          <label class="form-field" for="plan-order">可接续的测试单
+            <select id="plan-order" name="order"></select>
+          </label>
+          <p class="muted" id="plan-order-help"></p>
+          <a href="#pool" id="plan-to-pool">去测试单池登记</a>
+        </div>
+        <label id="end-stage-field" class="form-field" for="plan-end-stage">回归终点
+          <select id="plan-end-stage" aria-describedby="plan-sequence"></select>
+        </label>
+        <div class="plan-sequence" id="plan-sequence" aria-live="polite"></div>
+        <details id="plan-builder" class="plan-checks observation-config">
+          <summary>自由组合场景</summary>
+          <p class="muted">按本轮需求增减、排序。涉及互斥分支时，分别准备用于执行的订单。</p>
+          <label class="form-field" for="plan-add-scene">添加场景
+            <select id="plan-add-scene"></select>
+          </label>
+          <ol id="plan-step-list" class="plan-step-list"></ol>
+        </details>
+        <fieldset class="plan-checks" id="plan-checks">
+          <legend>逐项确认前置条件</legend>
+          <div id="plan-checklist"></div>
+        </fieldset>
+        <div class="help-title">
+          <label class="check-row"><input type="checkbox" id="plan-ui-enabled" aria-controls="plan-ui-options"> 启用 UI 自动化检查</label>
+          <button type="button" class="help-button" aria-label="UI 自动化检查说明" aria-expanded="false" aria-controls="plan-ui-help">?</button>
+        </div>
+        <p class="help-copy" id="plan-ui-help" hidden>需要核对页面展示或按钮状态时开启，再勾选要检查的页面。每个页面单独记录结果。</p>
+        <fieldset id="plan-ui-options" class="plan-checks" hidden>
+          <legend>选择本轮要核对的页面</legend>
+          <p class="muted">已选页面会加入待执行清单。Playwright 执行待接入。</p>
+          <div id="plan-ui-points"></div>
+        </fieldset>
+        <details id="plan-options" class="plan-checks observation-config">
+          <summary>选择本轮要核对的结果 <span class="muted">选填</span></summary>
+          <p class="muted">勾选本轮观察点。全部留空时，使用各阶段的验收终点。</p>
+          <div id="preset-observations"></div>
+          <div id="custom-observations"></div>
+          <button type="button" class="button-outline" id="add-observation">添加自定义观察点</button>
+        </details>
+      </div>
+      <div class="plan-footer">
+        <p id="plan-feedback" role="status"></p>
+        <button type="submit" class="button-primary" id="save-plan">保存回归计划</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="delete-plan-dialog" class="plan-dialog" aria-labelledby="delete-plan-title" aria-describedby="delete-plan-description">
+    <form class="plan-form" method="dialog">
+      <h2 id="delete-plan-title">删除计划</h2>
+      <p id="delete-plan-description"></p>
+      <div class="run-actions">
+        <button class="button-outline" type="submit" autofocus>保留计划</button>
+        <button class="button-outline delete-action" type="button" id="confirm-delete-plan">确认删除</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="result-dialog" class="plan-dialog" aria-labelledby="result-title">
+    <form id="result-form" class="plan-form">
+      <header class="panel-heading">
+        <h2 id="result-title">记录观察结果</h2>
+        <button class="icon-button" id="close-result" type="button" aria-label="关闭">×</button>
+      </header>
+      <p class="result-heading" id="result-observation"></p>
+      <p class="muted" id="result-expected"></p>
+      <label class="form-field" for="result-status">结果
+        <select id="result-status"></select>
+      </label>
+      <label class="form-field" for="result-actual">实际结果
+        <textarea id="result-actual" maxlength="1000" rows="3" placeholder="记录实际返回值、状态或阻塞原因"></textarea>
+      </label>
+      <label class="form-field" for="result-evidence">证据（可选）
+        <textarea id="result-evidence" maxlength="600" rows="2" placeholder="订单号、日志标识、截图链接或截图文件名"></textarea>
+      </label>
+      <p id="result-feedback" class="muted dialog-feedback" role="status"></p>
+      <div class="run-actions"><button type="submit" class="button-primary" id="result-save">保存结果</button></div>
+    </form>
+  </dialog>
+
+  <dialog id="plan-transfer-dialog" class="plan-dialog" aria-labelledby="plan-transfer-title" aria-describedby="plan-transfer-note">
+    <form class="plan-form" method="dialog" id="plan-transfer-form">
+      <header class="panel-heading">
+        <h2 id="plan-transfer-title"></h2>
+        <button class="icon-button" type="submit" aria-label="关闭">×</button>
+      </header>
+      <div id="plan-import-preview" hidden>
+        <label class="form-field" for="plan-import-file">选择计划文件
+          <input id="plan-import-file" type="file">
+        </label>
+      </div>
+      <div id="plan-export-preview" hidden>
+        <p class="result-heading" id="plan-export-name"></p>
+        <p class="plan-sequence" id="plan-export-scenes"></p>
+        <p class="muted">拟包含场景顺序、前置条件、观察点和预期结果。</p>
+      </div>
+      <p class="muted" id="plan-transfer-note">当前为界面预览，文件导入与下载待接入。</p>
+      <div class="run-actions"><button class="button-outline" type="submit">返回计划</button></div>
+    </form>
+  </dialog>
+
+  <dialog id="report-dialog" class="plan-dialog report-dialog" aria-labelledby="report-title">
+    <div class="plan-form">
+      <header class="panel-heading">
+        <h2 id="report-title">方舟回归测试报告</h2>
+        <button class="icon-button" id="close-report" type="button" aria-label="关闭">×</button>
+      </header>
+      <div id="report-content" class="report-content"></div>
+      <div class="run-actions"><button type="button" class="button-primary" id="download-report">下载 HTML 报告</button></div>
+    </div>
+  </dialog>
+
+</body>
+</html>

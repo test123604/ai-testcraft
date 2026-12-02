@@ -9,12 +9,18 @@ import math
 from pathlib import Path
 from urllib.parse import unquote
 
+from web_systems import dispatch as web_systems
+
 from comparison import comparison_html, display
 from evidence import cell
 
 ROOT = Path(__file__).resolve().parent
 MAX_BYTES = 1024 * 1024
 ASSETS = {
+    "/ark": ("web/ark.html", "text/html; charset=utf-8"),
+    "/assets/ark.js": ("web/ark.js", "text/javascript; charset=utf-8"),
+    "/assets/ark.css": ("web/ark.css", "text/css; charset=utf-8"),
+    "/assets/ark-map.json": ("web/ark-map.json", "application/json; charset=utf-8"),
     "/": ("web/index.html", "text/html; charset=utf-8"),
     "/style.css": ("web/style.css", "text/css; charset=utf-8"),
     "/app.js": ("web/app.js", "text/javascript; charset=utf-8"),
@@ -136,6 +142,7 @@ def report_sections(snapshot, selected_id):
     lines.append("<p class='muted'>离线快照 · 结论仅覆盖导入时留存的证据</p>")
     if selected:
         cells = (
+            ("执行开始时间", display(cell(selected, "formal_started_at"))),
             ("策略版本", display(cell(selected, "formal_version"))),
             ("正式决策", display(cell(selected, "formal_decision"))),
             ("策略系数", display(cell(selected, "formal_period"))),
@@ -213,6 +220,21 @@ class Handler(BaseHTTPRequestHandler):
     def do_POST(self):
         if not self.local_request():
             return self.send_json({"error": "请通过启动时显示的本地地址访问。"}, 403)
+        if self.path in {"/api/ark-web-systems/" + action for action in ("list", "save", "delete")}:
+            if self.headers.get_content_type() != "application/json":
+                return self.send_json({"error": "需要 JSON 请求。"}, 415)
+            try:
+                size = int(self.headers.get("Content-Length", ""))
+                if not 0 < size <= 65536:
+                    raise ValueError("配置请求大小无效。")
+                self.connection.settimeout(10)
+                data = json.loads(self.rfile.read(size))
+                if not isinstance(data, dict):
+                    raise ValueError("配置请求须为对象。")
+                result = web_systems(self.path.rsplit("/", 1)[-1], data)
+            except (ValueError, TimeoutError, OSError, RecursionError) as error:
+                return self.send_json({"error": str(error) if isinstance(error, ValueError) else "读写配置失败。"}, 400)
+            return self.send_json(result)
         if self.path != "/inspect":
             return self.send_json({"error": "页面不存在。"}, 404)
         if self.headers.get_content_type() != "text/plain":
